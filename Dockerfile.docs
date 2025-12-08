@@ -1,6 +1,18 @@
-FROM python:3.11-slim
-RUN pip install --no-cache-dir mkdocs mkdocs-material
+FROM python:3.12-slim
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
 WORKDIR /site
+
+# Copy project files
+COPY . .
+
+# Install dependencies
+RUN uv sync --dev
+
 EXPOSE 8000
-CMD ["mkdocs", "serve", "-a", "0.0.0.0:8000"]
+
+# Default to serving docs, but can build with: docker run ... uv run mkdocs build
+CMD ["uv", "run", "mkdocs", "serve", "-a", "0.0.0.0:8000"]
 

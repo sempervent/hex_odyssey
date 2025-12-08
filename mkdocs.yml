@@ -1,8 +1,8 @@
-site_name: Your Project
-site_description: Starter template with MkDocs.
-site_url: https://<your-org-or-user>.github.io/<your-repo>/
-repo_url: https://github.com/<your-org-or-user>/<your-repo>
-repo_name: <your-repo>
+site_name: Hex Grid Oracle
+site_description: A minimal Pygame strategy game on a living, corrupting hex grid.
+site_url: https://<your-org-or-user>.github.io/hex_odyssey/
+repo_url: https://github.com/<your-org-or-user>/hex_odyssey
+repo_name: hex_odyssey
 
 theme:
   name: material
@@ -15,6 +15,9 @@ theme:
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
+  - Gameplay: gameplay.md
+  - Development: development.md
+  - Architecture: architecture.md
 
 markdown_extensions:
   - admonition

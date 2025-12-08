@@ -1,23 +1,29 @@
-.PHONY: docs dev check commit install-hooks version changelog
+.PHONY: dev test docs-serve docs-build check lint type-check
 
-docs:
-	mkdocs build --strict
-
+# Run the game
 dev:
-	mkdocs serve -a 0.0.0.0:8000
+	uv run hex-oracle
 
-check:
-	pre-commit run --all-files
+# Run tests
+test:
+	uv run pytest
 
-install-hooks:
-	pre-commit install --hook-type pre-commit --hook-type commit-msg
+# Serve documentation locally
+docs-serve:
+	uv run mkdocs serve
 
-commit:
-	cz commit
+# Build documentation
+docs-build:
+	uv run mkdocs build
 
-version:
-	cz bump --check-consistency
+# Run linter
+lint:
+	uv run ruff check .
 
-changelog:
-	cz changelog
+# Run type checker
+type-check:
+	uv run mypy src/
+
+# Run all checks
+check: lint type-check test
 
